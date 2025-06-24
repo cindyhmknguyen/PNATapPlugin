@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,5 +10,9 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
     public interface ISignalAnalyzer
     {
         void Initialize();
+        void SetFrequency(double frequency);
+        void SetPower(double power);
+        void SetModulation(bool modulation);
+        void MeasureCHP();
     }
 }
