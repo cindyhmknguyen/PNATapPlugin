@@ -21,10 +21,10 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         public override void Initialize()
         {
             Log.Info("Starting initialization of E6680A Signal Analyzer...");
-            
+
             // CHP setup
             ScpiCommand(":INST:CONF:NR5G:CHP");
-            
+
             ScpiCommand(":SYSTem:PRESet");
             //ScpiCommand(":OUTPut ON");
             //ScpiCommand(":OUTPut:MODulation:STATe OFF");
@@ -54,7 +54,8 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             {
                 Log.Info($"Turning ON the output modulation...");
                 ScpiCommand($":OUTPut:MODulation:STATe ON");
-            } else
+            }
+            else
             {
                 Log.Info($"Turning OFF the output modulation...");
                 ScpiCommand($":OUTPut:MODulation:STATe OFF");
@@ -63,20 +64,20 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info("Output modulation set successfully.");
         }
 
-        public override void MeasureCHP()
+        public override double[] MeasureCHP()
         {
             Log.Info($"Measuring channel power...");
             ScpiCommand($":INITiate:CHPower");
             ScpiCommand($":CONFigure:CHPower");
             ScpiQuery($":SYST:ERR?");
-            ScpiQuery($":FETCh:CHPower1?");
-            //double result = ScpiQuery<double>($":FETCh:CHPower1?");
+            //ScpiQuery($":FETCh:CHPower1?");
+            double[] result = ScpiQuery<double[]>($":FETCh:CHPower1?");
             ScpiQuery($":MEASure:CHPower1?");
             ScpiQuery($":READ:CHP1?");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
-            Log.Info($"Channel power measured successfully.");
-            //Log.Info($"Channel power measured successfully: {result} dBm");
-            //return result;
+            //Log.Info($"Channel power measured successfully.");
+            Log.Info($"Channel power measured successfully: {result}");
+            return result;
         }
     }
 }

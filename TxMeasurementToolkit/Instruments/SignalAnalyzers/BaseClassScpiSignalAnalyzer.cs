@@ -23,6 +23,6 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         public abstract void SetFrequency(double frequency);
         public abstract void SetPower(double power);
         public abstract void SetModulation(bool modulation);
-        public abstract void MeasureCHP();
+        public abstract double[] MeasureCHP();
     }
 }

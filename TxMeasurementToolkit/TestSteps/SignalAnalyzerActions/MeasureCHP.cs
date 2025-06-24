@@ -1,6 +1,8 @@
-﻿using TxMeasurementToolkit.Instruments.SignalAnalyzers;
-using OpenTap;
+﻿using OpenTap;
 using System;
+using System.Collections.Generic;
+using TxMeasurementToolkit.Instruments.PowerSensors;
+using TxMeasurementToolkit.Instruments.SignalAnalyzers;
 
 namespace TxMeasurementToolkit.TestSteps.SignalAnalyzerActions;
 
@@ -21,9 +23,11 @@ public class MeasureCHP : TestStep
         try
         {
             Log.Info($"Measuring channel power...");
-            SignalAnalyzer.MeasureCHP();
+            double[] power = SignalAnalyzer.MeasureCHP();
+            Results.Publish("Channel Power Measurement", ["Channel Power", "PSD"], power[0], power[1]);
+            //Results.Publish("Power Measurement", ["PSD"], power[1]);
             UpgradeVerdict(Verdict.Pass);
-            Log.Info("Channel power measured successfully.");
+            Log.Info($"Channel power measured successfully: {power[0]},{power[1]}");
         }
         catch (Exception ex)
         {
