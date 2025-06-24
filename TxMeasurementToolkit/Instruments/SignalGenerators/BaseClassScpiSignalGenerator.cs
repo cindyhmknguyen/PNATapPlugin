@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,14 +18,17 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
             // BaseClassScpiSignalGenerator inherits from the OpenTap ScpiInstrument class, which automatically exposes
             // a user input field for VISA Address in the KS8400 GUI.
         }
+        
         public abstract void Initialize();
-        public abstract void SetAmplitudeCorrections(string amplitudeCorrectionsFilePath, int rfChannelNumber);
-        public abstract void SetFixtureCorrections(string fixtureCorrectionsFilePath, int rfChannelNumber);
-        public abstract void SetDutCorrections(string dutCorrectionsFilePath, int rfChannelNumber);
+        //public abstract void SetAmplitudeCorrections(string amplitudeCorrectionsFilePath, int rfChannelNumber);
+        //public abstract void SetFixtureCorrections(string fixtureCorrectionsFilePath, int rfChannelNumber);
+        //public abstract void SetDutCorrections(string dutCorrectionsFilePath, int rfChannelNumber);
+        public abstract void LoadARBMemory(string path, string name);
+        public abstract void SetARB(bool arb);
         public abstract void SetFrequency(double frequency);
         public abstract void SetPower(double power);
-        public abstract void SetSourcePort(string portName);
-        public abstract void ClearFlatness();
+        //public abstract void SetSourcePort(string portName);
+        //public abstract void ClearFlatness();
         public abstract void EnableSourceCw();
         public abstract void DisableSourceCw();
     }

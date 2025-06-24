@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +18,11 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             // a user input field for VISA Address in the KS8400 GUI.
         }
 
+        
         public abstract void Initialize();
+        public abstract void SetFrequency(double frequency);
+        public abstract void SetPower(double power);
+        public abstract void SetModulation(bool modulation);
+        public abstract void MeasureCHP();
     }
 }
