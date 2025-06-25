@@ -31,7 +31,9 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             //ScpiCommand(":OUTPut ON");
             //ScpiCommand(":OUTPut:MODulation:STATe OFF");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info($"Mode: {MeasMode}");
             MeasMode = ScpiQuery<string>(":CONF?");
+            Log.Info($"Mode: {MeasMode}");
             Log.Info("Initialization of E6680A Signal Analyzer completed successfully.");
         }
 
@@ -40,6 +42,7 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info("Getting measurement mode...");
             //string mode = ScpiQuery<string>(":CONF?");
             string mode = MeasMode;
+            Log.Info($"Mode: {MeasMode}");
             Log.Info("Measurement mode obtained successfully.");
             return mode;
         }
@@ -60,6 +63,14 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             MeasMode = "EVM";
             Log.Info("Measurement mode set to EVM successfully.");
+        }
+
+        public override void SetOutputPort(int port)
+        {
+            Log.Info($"Setting output port to RFIO{port}...");
+            ScpiCommand($":SENSe:FEED:RF:PORT:OUTPut RFIO{port}");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Output port set successfully.");
         }
 
         public override void SetFrequency(double frequencyMHz)

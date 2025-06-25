@@ -13,6 +13,7 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         string GetMode();
         void SetModeCHP();
         void SetModeEVM();
+        void SetOutputPort(int port);
         void SetFrequency(double frequency);
         void SetPower(double power);
         void SetModulation(bool modulation);
