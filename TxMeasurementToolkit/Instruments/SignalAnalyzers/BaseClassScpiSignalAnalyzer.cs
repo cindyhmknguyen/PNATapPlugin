@@ -23,6 +23,7 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         public abstract string GetMode();
         public abstract void SetModeCHP();
         public abstract void SetModeEVM();
+        public abstract void SetOutputPort(int port);
         public abstract void SetFrequency(double frequency);
         public abstract void SetPower(double power);
         public abstract void SetModulation(bool modulation);
