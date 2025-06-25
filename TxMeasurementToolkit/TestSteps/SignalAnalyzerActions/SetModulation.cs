@@ -23,7 +23,7 @@ public class SetModulation : TestStep
 
         try
         {
-            Log.Info($"Setting modulation to {Modulation}...");
+            Log.Info($"Setting modulation...");
             SignalAnalyzer.SetModulation(Modulation);
             UpgradeVerdict(Verdict.Pass);
             Log.Info("Modulation set successfully.");

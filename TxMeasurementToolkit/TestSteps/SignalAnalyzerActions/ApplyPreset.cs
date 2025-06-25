@@ -4,8 +4,8 @@ using System;
 
 namespace TxMeasurementToolkit.TestSteps.SignalAnalyzerActions;
 
-[Display("Signal Analyzer --> Measure CHP", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Measures the channel power.")]
-public class MeasureCHP : TestStep
+[Display("Signal Analyzer --> Apply Preset", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Applies preset.")]
+public class ApplyPreset : TestStep
 {
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
@@ -20,15 +20,15 @@ public class MeasureCHP : TestStep
 
         try
         {
-            Log.Info($"Measuring channel power...");
-            SignalAnalyzer.MeasureCHP();
+            Log.Info("Applying preset...");
+            SignalAnalyzer.ApplyPreset();
             UpgradeVerdict(Verdict.Pass);
-            Log.Info("Channel power measured successfully.");
+            Log.Info("Preset applied successfully.");
         }
         catch (Exception ex)
         {
             UpgradeVerdict(Verdict.Error);
-            Log.Error($"Failed to measure channel power: {ex.Message}");
+            Log.Error($"Failed to apply preset: {ex.Message}");
         }
     }
 }
