@@ -10,9 +10,15 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
     public interface ISignalAnalyzer
     {
         void Initialize();
+        void SetModeCHP();
+        void SetModeEVM();
         void SetFrequency(double frequency);
         void SetPower(double power);
         void SetModulation(bool modulation);
+        void SetUplink();
+        void SetBandwidth(double bw);
+        void ApplyPreset();
+        void SetPUSCHAutoDetect(bool auto);
         double[] MeasureCHP();
     }
 }
