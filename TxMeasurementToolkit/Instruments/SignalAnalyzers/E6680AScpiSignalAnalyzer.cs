@@ -31,7 +31,17 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             //ScpiCommand(":OUTPut ON");
             //ScpiCommand(":OUTPut:MODulation:STATe OFF");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
+            MeasMode = ScpiQuery<string>(":CONF?");
             Log.Info("Initialization of E6680A Signal Analyzer completed successfully.");
+        }
+
+        public override string GetMode()
+        {
+            Log.Info("Getting measurement mode...");
+            //string mode = ScpiQuery<string>(":CONF?");
+            string mode = MeasMode;
+            Log.Info("Measurement mode obtained successfully.");
+            return mode;
         }
 
         public override void SetModeCHP()
@@ -124,16 +134,26 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info("PUSCH Auto Detect set successfully.");
         }
 
-        public override double[] MeasureCHP()
+        public override double[] Measure()
         {
-            Log.Info($"Measuring channel power...");
+            Log.Info($"Measuring {MeasMode}...");
             //ScpiQuery($":FETCh:CHPower1?");
-            double[] result = ScpiQuery<double[]>($":FETCh:{MeasMode}?");
-            //ScpiQuery($":MEASure:CHPower1?");
-            //ScpiQuery($":READ:CHP1?");
+            double[] result;
+            if (MeasMode == "CHP")
+            {
+                result = ScpiQuery<double[]>($":FETCh:{MeasMode}1?");
+                //ScpiQuery($":MEASure:CHPower1?");
+                //ScpiQuery($":READ:CHP1?");
+            } else if (MeasMode == "EVM")
+            {
+                result = ScpiQuery<double[]>($":FETCh:{MeasMode}1102?");
+            } else
+            {
+                result = [];
+            }
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             //Log.Info($"Channel power measured successfully.");
-            Log.Info($"Channel power measured successfully: {result}");
+            Log.Info($"{MeasMode} measured successfully: {result}");
             return result;
         }
     }
