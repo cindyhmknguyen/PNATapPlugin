@@ -11,6 +11,7 @@ public class SetFrequency : TestStep
     public BaseClassScpiSignalGenerator SignalGenerator { get; set; }
 
     [Display("Frequency (MHz)")]
+    [Output]
     public double FrequencyMHz { get; set; } = 1000;
 
     public override void Run()
@@ -25,7 +26,7 @@ public class SetFrequency : TestStep
         {
             Log.Info($"Setting frequency to {FrequencyMHz} MHz...");
             SignalGenerator.SetFrequency(FrequencyMHz);
-            Results.Publish("Power Measurement", ["FrequencyMHz"], FrequencyMHz);
+            //Results.Publish("Power Measurement", ["FrequencyMHz"], FrequencyMHz);
             UpgradeVerdict(Verdict.Pass);
             Log.Info("Frequency set successfully.");
         }
