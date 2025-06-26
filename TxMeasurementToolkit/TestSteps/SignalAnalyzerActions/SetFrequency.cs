@@ -25,7 +25,7 @@ public class SetFrequency : TestStep
         {
             Log.Info($"Setting frequency to {FrequencyMHz} MHz...");
             SignalAnalyzer.SetFrequency(FrequencyMHz);
-            Results.Publish("Power Measurement", ["FrequencyMHz"], FrequencyMHz);
+            //Results.Publish("Power Measurement", ["FrequencyMHz"], FrequencyMHz);
             UpgradeVerdict(Verdict.Pass);
             Log.Info("Frequency set successfully.");
         }

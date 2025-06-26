@@ -11,6 +11,7 @@ public class SetPower : TestStep
     public BaseClassScpiSignalGenerator SignalGenerator { get; set; }
 
     [Display("Power (dBm)")]
+    [Output]
     public double PowerDbm { get; set; } = 0;
 
     public override void Run()
