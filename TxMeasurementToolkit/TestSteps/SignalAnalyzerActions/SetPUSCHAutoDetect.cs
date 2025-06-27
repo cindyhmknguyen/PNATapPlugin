@@ -4,7 +4,7 @@ using System;
 
 namespace TxMeasurementToolkit.TestSteps.SignalAnalyzerActions;
 
-[Display("Signal Analyzer --> Set PUSCH Auto Detect", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets the Set PUSCH Auto Detect.")]
+[Display("Signal Analyzer --> Set PUSCH Auto Detect", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets the PUSCH Auto Detect.")]
 public class SetPUSCHAutoDetect : TestStep
 {
     [Display("Signal Analyzer")]

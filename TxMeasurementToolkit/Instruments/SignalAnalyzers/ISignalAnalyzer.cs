@@ -11,9 +11,8 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
     {
         void Initialize();
         string GetMode();
-        void SetModeCHP();
-        void SetModeEVM();
-        void SetOutputPort(int port);
+        void SetMode(string mode);
+        void SetInputPort(int port);
         void SetFrequency(double frequency);
         void SetPower(double power);
         void SetModulation(bool modulation);
@@ -21,6 +20,8 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         void SetBandwidth(double bw);
         void ApplyPreset();
         void SetPUSCHAutoDetect(bool auto);
+        void SetAcquisition(bool continuous);
+        void SetAveraging(bool averaging, int count);
         double[] Measure();
     }
 }

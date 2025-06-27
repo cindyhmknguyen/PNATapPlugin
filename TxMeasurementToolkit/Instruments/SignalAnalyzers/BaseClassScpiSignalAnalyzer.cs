@@ -21,9 +21,8 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         
         public abstract void Initialize();
         public abstract string GetMode();
-        public abstract void SetModeCHP();
-        public abstract void SetModeEVM();
-        public abstract void SetOutputPort(int port);
+        public abstract void SetMode(string mode);
+        public abstract void SetInputPort(int port);
         public abstract void SetFrequency(double frequency);
         public abstract void SetPower(double power);
         public abstract void SetModulation(bool modulation);
@@ -31,6 +30,8 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         public abstract void SetBandwidth(double bw);
         public abstract void ApplyPreset();
         public abstract void SetPUSCHAutoDetect(bool auto);
+        public abstract void SetAcquisition(bool continuous);
+        public abstract void SetAveraging(bool averaging, int count);
         public abstract double[] Measure();
     }
 }

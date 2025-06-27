@@ -11,7 +11,7 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
     [Display("E6680A Signal Analyzer", Group: "TXMeasurementToolkit/Instruments/SignalAnalyzers", Description: "Keysight E6680A Signal Analyzer")]
     public class E6680AScpiSignalAnalyzer : BaseClassScpiSignalAnalyzer
     {
-        private string MeasMode = "CHP";
+        private string _measMode = "CHP";
         
         public E6680AScpiSignalAnalyzer()
         {
@@ -31,9 +31,9 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             //ScpiCommand(":OUTPut ON");
             //ScpiCommand(":OUTPut:MODulation:STATe OFF");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
-            Log.Info($"Mode: {MeasMode}");
-            MeasMode = ScpiQuery<string>(":CONF?");
-            Log.Info($"Mode: {MeasMode}");
+            Log.Info($"Mode: {_measMode}");
+            _measMode = ScpiQuery<string>(":CONF?");
+            Log.Info($"Mode: {_measMode}");
             Log.Info("Initialization of E6680A Signal Analyzer completed successfully.");
         }
 
@@ -41,36 +41,27 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         {
             Log.Info("Getting measurement mode...");
             //string mode = ScpiQuery<string>(":CONF?");
-            string mode = MeasMode;
-            Log.Info($"Mode: {MeasMode}");
+            string mode = _measMode;
+            Log.Info($"Mode: {_measMode}");
             Log.Info("Measurement mode obtained successfully.");
             return mode;
         }
 
-        public override void SetModeCHP()
+        public override void SetMode(string mode)
         {
-            Log.Info("Setting measurement mode to CHP...");
-            ScpiCommand(":INST:CONF:NR5G:CHP");
+            Log.Info($"Setting measurement mode to {mode}...");
+            ScpiCommand($":INST:CONF:NR5G:{mode}");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
-            MeasMode = "CHP";
-            Log.Info("Measurement mode set to CHP successfully.");
+            _measMode = mode;
+            Log.Info($"Measurement mode set to {mode} successfully.");
         }
 
-        public override void SetModeEVM()
+        public override void SetInputPort(int port)
         {
-            Log.Info("Setting measurement mode to EVM...");
-            ScpiCommand(":INST:CONF:NR5G:EVM");
+            Log.Info($"Setting input port to RFIO{port}...");
+            ScpiCommand($":SENSe:FEED:RF:PORT:INPut RFIO{port}");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
-            MeasMode = "EVM";
-            Log.Info("Measurement mode set to EVM successfully.");
-        }
-
-        public override void SetOutputPort(int port)
-        {
-            Log.Info($"Setting output port to RFIO{port}...");
-            ScpiCommand($":SENSe:FEED:RF:PORT:OUTPut RFIO{port}");
-            ScpiQuery("*OPC?"); // Wait for all operations to complete
-            Log.Info("Output port set successfully.");
+            Log.Info("Input port set successfully.");
         }
 
         public override void SetFrequency(double frequencyMHz)
@@ -145,26 +136,66 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info("PUSCH Auto Detect set successfully.");
         }
 
+        public override void SetAcquisition(bool continuous)
+        {
+            if (continuous)
+            {
+                Log.Info($"Setting acquisition mode to Continuous...");
+                ScpiCommand($":INITiate:CONTinuous ON");
+            }
+            else
+            {
+                Log.Info($"Setting acquisition mode to Single...");
+                ScpiCommand($":INITiate:CONTinuous OFF");
+            }
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Acquisition mode set successfully.");
+        }
+
+        public override void SetAveraging(bool averaging, int count)
+        {
+            if (averaging)
+            {
+                Log.Info($"Turning Averaging ON...");
+                ScpiCommand($":SENSe:CHPower:AVERage:STATe ON");
+                Log.Info("Averaging turned ON successfully.");
+            }
+            else
+            {
+                Log.Info($"Turning Averaging OFF...");
+                ScpiCommand($":SENSe:CHPower:AVERage:STATe OFF");
+                Log.Info("Averaging turned OFF successfully.");
+            }
+            
+            Log.Info($"Setting Average count to {count}...");
+            ScpiCommand($":SENSe:CHPower:AVERage:COUNt {count}");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info($"Average count set to {count} successfully.");
+        }
+
         public override double[] Measure()
         {
-            Log.Info($"Measuring {MeasMode}...");
+            Log.Info($"Measuring {_measMode}...");
+
+            ScpiCommand($":INIT:IMMediate"); // Software-triggering a capture
+
             //ScpiQuery($":FETCh:CHPower1?");
             double[] result;
-            if (MeasMode == "CHP")
+            if (_measMode == "CHP")
             {
-                result = ScpiQuery<double[]>($":FETCh:{MeasMode}1?");
+                result = ScpiQuery<double[]>($":FETCh:{_measMode}1?");
                 //ScpiQuery($":MEASure:CHPower1?");
                 //ScpiQuery($":READ:CHP1?");
-            } else if (MeasMode == "EVM")
+            } else if (_measMode == "EVM")
             {
-                result = ScpiQuery<double[]>($":FETCh:{MeasMode}1102?");
+                result = ScpiQuery<double[]>($":FETCh:{_measMode}1102?");
             } else
             {
                 result = [];
             }
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             //Log.Info($"Channel power measured successfully.");
-            Log.Info($"{MeasMode} measured successfully: {result}");
+            Log.Info($"{_measMode} measured successfully: {result}");
             return result;
         }
     }
