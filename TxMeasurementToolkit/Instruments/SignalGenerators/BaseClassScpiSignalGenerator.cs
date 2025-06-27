@@ -25,6 +25,7 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
         //public abstract void SetDutCorrections(string dutCorrectionsFilePath, int rfChannelNumber);
         public abstract void LoadARBMemory(string path, string name);
         public abstract void SetARB(bool arb);
+        public abstract void SetOutputPort(int port);
         public abstract void SetFrequency(double frequency);
         public abstract void SetPower(double power);
         //public abstract void SetSourcePort(string portName);

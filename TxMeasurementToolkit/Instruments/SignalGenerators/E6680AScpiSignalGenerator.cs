@@ -34,43 +34,6 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
             Log.Info("Initialization of E6680A Signal Generator completed successfully.");
         }
 
-        //public override void SetAmplitudeCorrections(string userCorrectionsFilePath, int rfChannelNumber)
-        //{
-        //    Log.Info($"Applying user corrections from '{userCorrectionsFilePath}' to RF{rfChannelNumber}...");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk1:STATe OFF");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk1:FILE \"{userCorrectionsFilePath}\"");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk1:APPLy EMBedding");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk1:STATe ON");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:STATe ON");
-        //    ScpiQuery("*OPC?"); // Wait for all operations to complete
-        //    Log.Info("User corrections applied successfully.");
-        //}
-
-        //public override void SetFixtureCorrections(string fixtureCorrectionsFilePath, int rfChannelNumber)
-        //{
-        //    Log.Info($"Applying fixture corrections from '{fixtureCorrectionsFilePath}' to RF{rfChannelNumber}...");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk:CLEar:FIXTure");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk:ADD:FIXTure");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk2:STATe OFF");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk2:FILE \"{fixtureCorrectionsFilePath}\"");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk2:APPLy DEEMbedding");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:BLOCk2:STATe ON");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:STATe ON");
-        //    ScpiQuery("*OPC?"); // Wait for all operations to complete
-        //    Log.Info("Fixture corrections applied successfully.");
-        //}
-
-        //public override void SetDutCorrections(string dutCorrectionsFilePath, int rfChannelNumber)
-        //{
-        //    Log.Info($"Applying DUT corrections from '{dutCorrectionsFilePath}' to RF{rfChannelNumber}...");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:RCOefficient:ENABle OFF");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:RCOefficient:FILE \"{dutCorrectionsFilePath}\"");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:RCOefficient:ENABle ON");
-        //    ScpiCommand($":SOURce:RF{rfChannelNumber}:CORRection:STATe ON");
-        //    ScpiQuery("*OPC?"); // Wait for all operations to complete
-        //    Log.Info("DUT corrections applied successfully.");
-        //}
-
         public override void LoadARBMemory(string path, string name)
         {
             Log.Info($"Loading wfm file into ARB memory...");
@@ -94,6 +57,14 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
             }
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             Log.Info("ARB set successfully.");
+        }
+
+        public override void SetOutputPort(int port)
+        {
+            Log.Info($"Setting output port to RFIO{port}...");
+            ScpiCommand($":SENSe:FEED:RF:PORT:OUTPut RFIO{port}");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Output port set successfully.");
         }
 
         public override void SetFrequency(double frequencyMHz)

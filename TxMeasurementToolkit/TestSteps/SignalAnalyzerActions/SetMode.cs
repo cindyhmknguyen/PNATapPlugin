@@ -4,11 +4,14 @@ using System;
 
 namespace TxMeasurementToolkit.TestSteps.SignalAnalyzerActions;
 
-[Display("Signal Analyzer --> Set Mode EVM", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets measurement mode to EVM.")]
-public class SetModeEVM : TestStep
+[Display("Signal Analyzer --> Set Mode", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets measurement mode.")]
+public class SetMode : TestStep
 {
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
+
+    [Display("Mode")]
+    public string Mode { get; set; } = "CHP";
 
     public override void Run()
     {
@@ -20,15 +23,15 @@ public class SetModeEVM : TestStep
 
         try
         {
-            Log.Info("Setting measurement mode to EVM...");
-            SignalAnalyzer.SetModeEVM();
+            Log.Info($"Setting measurement mode to {Mode}...");
+            SignalAnalyzer.SetMode(Mode);
             UpgradeVerdict(Verdict.Pass);
-            Log.Info("Measurement mode set to EVM successfully.");
+            Log.Info($"Measurement mode set to {Mode} successfully.");
         }
         catch (Exception ex)
         {
             UpgradeVerdict(Verdict.Error);
-            Log.Error($"Failed to set mode to EVM: {ex.Message}");
+            Log.Error($"Failed to set mode to {Mode}: {ex.Message}");
         }
     }
 }

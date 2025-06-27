@@ -4,11 +4,17 @@ using System;
 
 namespace TxMeasurementToolkit.TestSteps.SignalAnalyzerActions;
 
-[Display("Signal Analyzer --> Set Mode CHP", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets measurement mode to CHP.")]
-public class SetModeCHP : TestStep
+[Display("Signal Analyzer --> Set Averaging", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets averaging and average count.")]
+public class SetAveraging : TestStep
 {
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
+
+    [Display("Averaging")]
+    public bool Averaging { get; set; } = false;
+
+    [Display("Average Count")]
+    public int Count { get; set; } = 10;
 
     public override void Run()
     {
@@ -20,15 +26,15 @@ public class SetModeCHP : TestStep
 
         try
         {
-            Log.Info("Setting measurement mode to CHP...");
-            SignalAnalyzer.SetModeCHP();
+            Log.Info($"Setting averaging...");
+            SignalAnalyzer.SetAveraging(Averaging, Count);
             UpgradeVerdict(Verdict.Pass);
-            Log.Info("Measurement mode set to CHP successfully.");
+            Log.Info("Averaging set successfully.");
         }
         catch (Exception ex)
         {
             UpgradeVerdict(Verdict.Error);
-            Log.Error($"Failed to set mode to CHP: {ex.Message}");
+            Log.Error($"Failed to set averaging: {ex.Message}");
         }
     }
 }
