@@ -78,10 +78,11 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info("Output frequency set successfully.");
         }
 
-        public override void SetPower(double powerDbm)
+        public override void SetRange(double powerDbm, double headroom)
         {
-            Log.Info($"Setting output power to {powerDbm} dBm...");
-            ScpiCommand($":SENSe:POWer:RF:RANGe {powerDbm} dBm");
+            double total = powerDbm + headroom;
+            Log.Info($"Setting power range to {total} dBm...");
+            ScpiCommand($":SENSe:POWer:RF:RANGe {total} dBm");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             Log.Info("Output power set successfully.");
         }

@@ -23,7 +23,7 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         void SetMode(MeasureModes mode);
         void SetInputPort(int port);
         void SetFrequency(double frequency);
-        void SetPower(double power);
+        void SetRange(double power, double headroom);
         void SetModulation(bool modulation);
         void SetUplink();
         void SetBandwidth(double bw);
