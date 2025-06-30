@@ -1,16 +1,18 @@
-﻿using System;
+﻿using OpenTap;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TxMeasurementToolkit.Instruments.SignalAnalyzers;
 using TxMeasurementToolkit.Instruments.SignalGenerators;
-using OpenTap;
 
 namespace TxMeasurementToolkit.Instruments.SignalGenerators
 {
     [Display("E6680A Signal Generator", Group: "TxMeasurementToolkit/Instruments/SignalGenerators", Description: "Keysight E6680A Signal Generator")]
     public class E6680AScpiSignalGenerator : BaseClassScpiSignalGenerator
     {
+
         public E6680AScpiSignalGenerator()
         {
             // Additional initialization for the class constructor, if needed.

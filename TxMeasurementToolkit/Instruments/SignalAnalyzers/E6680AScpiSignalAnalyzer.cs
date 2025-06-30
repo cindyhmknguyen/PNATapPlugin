@@ -1,21 +1,27 @@
-﻿using TxMeasurementToolkit.Instruments.SignalAnalyzers;
-using OpenTap;
+﻿using OpenTap;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TxMeasurementToolkit.Instruments.SignalAnalyzers;
 
 namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
 {
     [Display("E6680A Signal Analyzer", Group: "TXMeasurementToolkit/Instruments/SignalAnalyzers", Description: "Keysight E6680A Signal Analyzer")]
     public class E6680AScpiSignalAnalyzer : BaseClassScpiSignalAnalyzer
     {
-        private string _measMode = "CHP";
-        
+        private MeasureModes _measMode = MeasureModes.CHP;
+        public Results Result;
+
         public E6680AScpiSignalAnalyzer()
         {
             // Additional initialization for the class constructor, if needed.
+            Result = new Results();
+            Result.Columns = new List<string>();
+            Result.CHPResult = new CHPResults();
+            Result.EVMResult = new EVMResults();
             Log.Info("Successfully instantiated E6680AScpiSignalAnalyzer class.");
         }
 
@@ -32,22 +38,21 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             //ScpiCommand(":OUTPut:MODulation:STATe OFF");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             Log.Info($"Mode: {_measMode}");
-            _measMode = ScpiQuery<string>(":CONF?");
+            _measMode = (MeasureModes)Enum.Parse(typeof(MeasureModes), ScpiQuery<string>(":CONF?"));
             Log.Info($"Mode: {_measMode}");
             Log.Info("Initialization of E6680A Signal Analyzer completed successfully.");
         }
 
-        public override string GetMode()
+        public override MeasureModes GetMode()
         {
             Log.Info("Getting measurement mode...");
             //string mode = ScpiQuery<string>(":CONF?");
-            string mode = _measMode;
             Log.Info($"Mode: {_measMode}");
             Log.Info("Measurement mode obtained successfully.");
-            return mode;
+            return _measMode;
         }
 
-        public override void SetMode(string mode)
+        public override void SetMode(MeasureModes mode)
         {
             Log.Info($"Setting measurement mode to {mode}...");
             ScpiCommand($":INST:CONF:NR5G:{mode}");
@@ -67,7 +72,8 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         public override void SetFrequency(double frequencyMHz)
         {
             Log.Info($"Setting output frequency to {frequencyMHz} MHz...");
-            ScpiCommand($":SENSe:FREQuency:CENTer {frequencyMHz} MHz");
+            //ScpiCommand($":SENSe:FREQuency:CENTer {frequencyMHz} MHz");
+            ScpiCommand($":SENSe:CCARrier:REFerence {frequencyMHz} MHz");
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             Log.Info("Output frequency set successfully.");
         }
@@ -173,30 +179,48 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info($"Average count set to {count} successfully.");
         }
 
-        public override double[] Measure()
+        public override Results Measure()
         {
             Log.Info($"Measuring {_measMode}...");
 
             ScpiCommand($":INIT:IMMediate"); // Software-triggering a capture
 
             //ScpiQuery($":FETCh:CHPower1?");
-            double[] result;
-            if (_measMode == "CHP")
+            switch (_measMode)
             {
-                result = ScpiQuery<double[]>($":FETCh:{_measMode}1?");
-                //ScpiQuery($":MEASure:CHPower1?");
-                //ScpiQuery($":READ:CHP1?");
-            } else if (_measMode == "EVM")
-            {
-                result = ScpiQuery<double[]>($":FETCh:{_measMode}1102?");
-            } else
-            {
-                result = [];
+                case MeasureModes.CHP:
+                    {
+                        double[] chp1 = ScpiQuery<double[]>($":FETCh:{_measMode}1?");
+                        double[] chp2 = ScpiQuery<double[]>($":FETCh:{_measMode}2?");
+                        //Result.Columns = ["Input Frequency(Mhz)", "Input Power(dBm)", "Channel Power(dBm/100MHz)", "PSD(dBm/Hz)", "Trace(dBm/resBW)"];
+                        //Result.Columns = ["Input Frequency(Mhz)", "Input Power(dBm)", "Channel Power(dBm/100MHz)", "PSD(dBm/Hz)"];
+                        Result.Columns = new List<string> { "Input Frequency(Mhz)", "Input Power(dBm)", "Channel Power(dBm/100MHz)", "PSD(dBm/Hz)" };
+                        Result.CHPResult.CHP = chp1[0];
+                        Result.CHPResult.PSD = chp1[1];
+                        Result.CHPResult.Trace = chp2;
+                        //ScpiQuery($":MEASure:CHPower1?");
+                        //ScpiQuery($":READ:CHP1?");
+                        break;
+                    }
+                case MeasureModes.EVM:
+                    {
+                        double[] evm = ScpiQuery<double[]>($":FETCh:{_measMode}1102?");
+                        //Result.Columns = ["Input Frequency(Mhz)", "Input Power(dBm)", "PUSCH EVM(%)", "PUSCH DMRS EVM(%)"];
+                        Result.Columns = new List<string> { "Input Frequency(Mhz)", "Input Power(dBm)", "PUSCH EVM(%)", "PUSCH DMRS EVM(%)" };
+                        Result.EVMResult.PUSCH = evm[0];
+                        Result.EVMResult.DMRS = evm[3];
+                        break;
+                    }
+                default:
+                    {
+                        break;
+                    }
             }
+
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             //Log.Info($"Channel power measured successfully.");
-            Log.Info($"{_measMode} measured successfully: {result}");
-            return result;
+            Log.Info($"{_measMode} measured successfully.");
+            return Result;
         }
     }
 }
