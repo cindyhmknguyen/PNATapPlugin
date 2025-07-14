@@ -25,6 +25,7 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         public abstract void SetInputPort(int port);
         public abstract void SetFrequency(double frequency);
         public abstract void SetRange(double power, double headroom);
+        public abstract void OptimizeRange();
         public abstract void SetModulation(bool modulation);
         public abstract void SetUplink();
         public abstract void SetBandwidth(double bw);

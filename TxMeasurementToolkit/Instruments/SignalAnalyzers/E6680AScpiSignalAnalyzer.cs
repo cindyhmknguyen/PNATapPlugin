@@ -87,6 +87,14 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info("Output power set successfully.");
         }
 
+        public override void OptimizeRange()
+        {
+            Log.Info($"Optimizing power range...");
+            ScpiCommand($":SENSe:POWer:RF:RANGe:OPTimize IMMediate");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Power range optimized successfully.");
+        }
+
         public override void SetModulation(bool modulation)
         {
             if (modulation)
