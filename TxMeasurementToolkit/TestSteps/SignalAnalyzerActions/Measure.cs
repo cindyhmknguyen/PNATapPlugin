@@ -25,29 +25,38 @@ public class Measure : TestStep
             Log.Error("No signal analyzer selected.");
             return;
         }
-        
-        string mode = SignalAnalyzer.GetMode();
+
+        MeasureModes mode = SignalAnalyzer.GetMode();
         try
         {
             Log.Info($"Measuring {mode}...");
-            double[] result = SignalAnalyzer.Measure();
-            if (mode == "CHP")
+            Results result = SignalAnalyzer.Measure();
+
+            switch (mode)
             {
-                Results.Publish("CHP", ["Input Frequency(Mhz)", "Input Power(dBm)", "Channel Power(dBm/100MHz)", "PSD(dBm/Hz)"], FrequencyMHz.Value, PowerDbm.Value, result[0], result[1]);
-                //Results.Publish("CHP Measurement", ["Channel Power", "PSD"], result[0], result[1]);
-                //Results.Publish("Power Measurement", ["PSD"], power[1]);
-                UpgradeVerdict(Verdict.Pass);
-                Log.Info($"{mode} measured successfully: {result[0]},{result[1]}");
-            } else if (mode == "EVM")
-            {
-                Results.Publish("EVM", ["Input Frequency(Mhz)", "Input Power(dBm)", "PUSCH EVM(%)", "PUSCH DMRS EVM(%)"], FrequencyMHz.Value, PowerDbm.Value, result[0], result[3]);
-                //Results.Publish("EVM Measurement", ["PUSCH EVM", "PUSCH DMRS EVM"], result[0], result[3]);
-                UpgradeVerdict(Verdict.Pass);
-                Log.Info($"{mode} measured successfully: {result[0]},{result[3]}");
-            } else
-            {
-                UpgradeVerdict(Verdict.Pass);
-                Log.Info($"{mode} does not have measurements.");
+                case MeasureModes.CHP:
+                    {
+                        Results.Publish("CHP", result.Columns, FrequencyMHz.Value, PowerDbm.Value, result.CHPResult.CHP, result.CHPResult.PSD);
+                        //Results.Publish("CHP Measurement", ["Channel Power", "PSD"], result[0], result[1]);
+                        //Results.Publish("Power Measurement", ["PSD"], power[1]);
+                        UpgradeVerdict(Verdict.Pass);
+                        Log.Info($"{mode} measured successfully.");
+                        break;
+                    }
+                case MeasureModes.EVM:
+                    {
+                        Results.Publish("EVM", result.Columns, FrequencyMHz.Value, PowerDbm.Value, result.EVMResult.PUSCH, result.EVMResult.DMRS);
+                        //Results.Publish("EVM Measurement", ["PUSCH EVM", "PUSCH DMRS EVM"], result[0], result[3]);
+                        UpgradeVerdict(Verdict.Pass);
+                        Log.Info($"{mode} measured successfully.");
+                        break;
+                    }
+                default:
+                    {
+                        UpgradeVerdict(Verdict.Pass);
+                        Log.Info($"{mode} does not have measurements.");
+                        break;
+                    }
             }
                 
         }

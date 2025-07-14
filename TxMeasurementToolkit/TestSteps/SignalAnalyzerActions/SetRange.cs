@@ -4,14 +4,17 @@ using System;
 
 namespace TxMeasurementToolkit.TestSteps.SignalAnalyzerActions;
 
-[Display("Signal Analyzer --> Set Power", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets the output power.")]
-public class SetPower : TestStep
+[Display("Signal Analyzer --> Set Range", Group: "TxMeasurementToolkit/TestSteps/SignalAnalyzerActions", Description: "Sets the power range.")]
+public class SetRange : TestStep
 {
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
 
     [Display("Power (dBm)")]
     public double PowerDbm { get; set; } = 0;
+
+    [Display("Headroom (dBm)")]
+    public double HeadroomDbm { get; set; } = 0;
 
     public override void Run()
     {
@@ -23,15 +26,16 @@ public class SetPower : TestStep
 
         try
         {
-            Log.Info($"Setting power to {PowerDbm} dBm...");
-            SignalAnalyzer.SetPower(PowerDbm);
+            double total = PowerDbm + HeadroomDbm;
+            Log.Info($"Setting power range to {total} dBm...");
+            SignalAnalyzer.SetRange(PowerDbm, HeadroomDbm);
             UpgradeVerdict(Verdict.Pass);
-            Log.Info("Power set successfully.");
+            Log.Info("Power range set successfully.");
         }
         catch (Exception ex)
         {
             UpgradeVerdict(Verdict.Error);
-            Log.Error($"Failed to set power: {ex.Message}");
+            Log.Error($"Failed to set power range: {ex.Message}");
         }
     }
 }

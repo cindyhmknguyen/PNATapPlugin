@@ -7,14 +7,24 @@ using TxMeasurementToolkit.Instruments.SignalAnalyzers;
 
 namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
 {
+    public enum AnalyzerTypes
+    {
+        CHP,
+        OBW,
+        ACP,
+        EVM,
+        
+    }
+    
     public interface ISignalAnalyzer
     {
         void Initialize();
-        string GetMode();
-        void SetMode(string mode);
+        MeasureModes GetMode();
+        void SetMode(MeasureModes mode);
         void SetInputPort(int port);
         void SetFrequency(double frequency);
-        void SetPower(double power);
+        void SetRange(double power, double headroom);
+        void OptimizeRange();
         void SetModulation(bool modulation);
         void SetUplink();
         void SetBandwidth(double bw);
@@ -22,6 +32,6 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         void SetPUSCHAutoDetect(bool auto);
         void SetAcquisition(bool continuous);
         void SetAveraging(bool averaging, int count);
-        double[] Measure();
+        Results Measure();
     }
 }

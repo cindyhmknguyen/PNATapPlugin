@@ -11,7 +11,7 @@ public class SetMode : TestStep
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
 
     [Display("Mode")]
-    public string Mode { get; set; } = "CHP";
+    public MeasureModes Mode { get; set; } = MeasureModes.CHP;
 
     public override void Run()
     {

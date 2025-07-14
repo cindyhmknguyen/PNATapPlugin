@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.InitializeSignalGenerator" Id="00ebd625-b6c3-45b9-88b6-7d74c641ece6">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <Name Metadata="Step Name">Signal Generator --&gt; Initialize</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.InitializeSignalAnalyzer" Id="0bf76256-7d37-476d-b2bf-6b5822431b8e">
+      <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+      <Name Metadata="Step Name">Signal Analyzer --&gt; Initialize</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetMode" Id="7fa9afe5-91a4-44fd-9107-26d0fdc2d38e">
+      <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+      <Mode>CHP</Mode>
+      <Name Metadata="Step Name">Signal Analyzer --&gt; Set Mode</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.LoadARBMemory" Id="6a8747d0-024f-4347-bbce-68bbd165e552">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <FPath>C:\Users\Administrator\Downloads\20MHz_UL_FRC_15kHz.wfm</FPath>
+      <FName>20MHz_UL_FRC_15kHz.wfm</FName>
+      <Name Metadata="Step Name">Signal Generator --&gt; Load into ARB Memory</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetARB" Id="e26ead8a-6789-4eb6-b8ea-3e33b3cb77a3">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <arb>true</arb>
+      <Name Metadata="Step Name">Signal Generator --&gt; Set ARB</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetModulation" Id="ecd45b94-589b-4f46-8409-15952be26ef7">
+      <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+      <Modulation>true</Modulation>
+      <Name Metadata="Step Name">Signal Analyzer --&gt; Set Modulation</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.EnableSourceCw" Id="99a74698-bc5e-4a9b-b44e-5b51dbec1cba">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <Name Metadata="Step Name">Signal Generator --&gt; Enable CW Output</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SweepParameterRangeStep" Id="c968c521-4951-4a74-8a14-459d72676538" OpenTap.Visibility="Visible">
+      <SweepStart>800</SweepStart>
+      <SweepStop>1200</SweepStop>
+      <SweepEnd>1200</SweepEnd>
+      <SweepStep>10</SweepStep>
+      <SweepPoints>41</SweepPoints>
+      <SweepBehavior>Linear</SweepBehavior>
+      <Selected>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Frequency (MHz)</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+      </Selected>
+      <Name Metadata="Step Name">Sweep Range {Parameters}</Name>
+      <ChildTestSteps>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetFrequency" Id="6519e225-df58-4cc7-a55d-9716b28d7238">
+          <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+          <FrequencyMHz Parameter="Parameters \ Frequency (MHz)" Scope="c968c521-4951-4a74-8a14-459d72676538">800</FrequencyMHz>
+          <Name Metadata="Step Name">Signal Generator --&gt; Set Frequency</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetPower" Id="826a9c57-0607-4679-b657-8709223df724">
+          <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+          <PowerDbm>-20</PowerDbm>
+          <Name Metadata="Step Name">Signal Generator --&gt; Set Power</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetFrequency" Id="e226c0d8-3ce7-4d50-b66b-b3891faaecdd">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <FrequencyMHz Parameter="Parameters \ Frequency (MHz)" Scope="c968c521-4951-4a74-8a14-459d72676538">800</FrequencyMHz>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Frequency</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.OptimizeRange" Id="7d6dfa74-4143-4ff7-90f2-6874e8a39f5b">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Optimize Range</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetAcquisition" Id="2d2cd67c-c6fd-4094-a52c-ea0ee2ab7b0b">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Continuous>false</Continuous>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Acquisition</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetAveraging" Id="259915e7-76a3-49da-82f6-e7dd77b15f19">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Averaging>true</Averaging>
+          <Count>10</Count>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Averaging</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.Measure" Id="d291a493-e818-4546-bea8-e97ed3019873">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <FrequencyMHz>
+            <PropertyName>TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetFrequency|FrequencyMHz</PropertyName>
+            <Step>6519e225-df58-4cc7-a55d-9716b28d7238</Step>
+          </FrequencyMHz>
+          <PowerDbm>
+            <PropertyName>TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetPower|PowerDbm</PropertyName>
+            <Step>826a9c57-0607-4679-b657-8709223df724</Step>
+          </PowerDbm>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Measure</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+      <Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>800</Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetMode" Id="c9b82bed-27a8-4185-a32c-a0473b8da3d4">
+      <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+      <Mode>EVM</Mode>
+      <Name Metadata="Step Name">Signal Analyzer --&gt; Set Mode (1)</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.LoadARBMemory" Id="b6b3881d-4a73-4114-b427-db8a67aaad71">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <FPath>C:\Users\Administrator\Downloads\20MHz_UL_FRC_15kHz.wfm</FPath>
+      <FName>20MHz_UL_FRC_15kHz.wfm</FName>
+      <Name Metadata="Step Name">Signal Generator --&gt; Load into ARB Memory (1)</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetARB" Id="1b31fe08-a46a-4107-9640-5548a4e1b418">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <arb>true</arb>
+      <Name Metadata="Step Name">Signal Generator --&gt; Set ARB (1)</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetModulation" Id="b11af091-0ec5-4ff8-ae27-dc1c8f865a24">
+      <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+      <Modulation>true</Modulation>
+      <Name Metadata="Step Name">Signal Analyzer --&gt; Set Modulation (1)</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.EnableSourceCw" Id="5507c9c9-0dd9-4328-a2ad-c136d845ab7b">
+      <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+      <Name Metadata="Step Name">Signal Generator --&gt; Enable CW Output (1)</Name>
+      <ChildTestSteps />
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SweepParameterRangeStep" Id="86f821b2-29ca-4bee-b8cc-c08260ed8f14" OpenTap.Visibility="Visible">
+      <SweepStart>10</SweepStart>
+      <SweepStop>-50</SweepStop>
+      <SweepEnd>-50</SweepEnd>
+      <SweepStep>-1</SweepStep>
+      <SweepPoints>61</SweepPoints>
+      <SweepBehavior>Linear</SweepBehavior>
+      <Selected>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Power (dBm)</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Frequency (MHz)</Key>
+          <Value>false</Value>
+        </KeyValuePairOfString>
+      </Selected>
+      <Name Metadata="Step Name">Sweep Range {Parameters}</Name>
+      <ChildTestSteps>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetFrequency" Id="55df1c88-de28-4af5-b63a-3547c87224e2">
+          <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+          <FrequencyMHz Parameter="Parameters \ Frequency (MHz)" Scope="86f821b2-29ca-4bee-b8cc-c08260ed8f14">1000</FrequencyMHz>
+          <Name Metadata="Step Name">Signal Generator --&gt; Set Frequency (1) (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetPower" Id="6db0aa62-de56-4290-aa23-4a4be4f6d149">
+          <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+          <PowerDbm Parameter="Parameters \ Power (dBm)" Scope="86f821b2-29ca-4bee-b8cc-c08260ed8f14">-50</PowerDbm>
+          <Name Metadata="Step Name">Signal Generator --&gt; Set Power (1) (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetFrequency" Id="e53cfbb8-98c0-47f0-9589-2ee5e3e1388e">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <FrequencyMHz Parameter="Parameters \ Frequency (MHz)" Scope="86f821b2-29ca-4bee-b8cc-c08260ed8f14">1000</FrequencyMHz>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Frequency (1) (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.OptimizeRange" Id="f407319e-ab2d-4d4d-9cb2-02bcaca7d452">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Optimize Range (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetUplink" Id="f7bb3e03-0e25-4980-8bca-7610ba86b7b1">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Uplink (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetBandwidth" Id="d423b4bf-f0c1-49d5-b4b8-4aa97b8d36ef">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Bandwidth>20</Bandwidth>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Bandwidth (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.ApplyPreset" Id="8390e1b0-8bd4-48d9-9210-3a74ee95fbe0">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Apply Preset (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetPUSCHAutoDetect" Id="476acd51-6c05-4465-9760-eaea06d76100">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Auto>true</Auto>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set PUSCH Auto Detect (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetAcquisition" Id="2ade865e-1f2e-45f7-9383-70c0c701d96d">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Continuous>false</Continuous>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Acquisition (1) (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetAveraging" Id="02215657-51d9-42b7-b27d-1e308bab0054">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <Averaging>true</Averaging>
+          <Count>10</Count>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Set Averaging (1) (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.Measure" Id="1b122889-c820-46d3-b2a2-f661d9a874c2">
+          <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+          <FrequencyMHz>
+            <PropertyName>TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetFrequency|FrequencyMHz</PropertyName>
+            <Step>55df1c88-de28-4af5-b63a-3547c87224e2</Step>
+          </FrequencyMHz>
+          <PowerDbm>
+            <PropertyName>TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetPower|PowerDbm</PropertyName>
+            <Step>6db0aa62-de56-4290-aa23-4a4be4f6d149</Step>
+          </PowerDbm>
+          <Name Metadata="Step Name">Signal Analyzer --&gt; Measure (1) (1)</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+      <Parameters_x0020__x005C__x0020_Power_x0020__x0028_dBm_x0029_>-50</Parameters_x0020__x005C__x0020_Power_x0020__x0028_dBm_x0029_>
+      <Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>1000</Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SweepParameterRangeStep" Id="d7471112-83d6-4aeb-9b1c-f67f3b7a799f" OpenTap.Visibility="Visible">
+      <SweepStart>1000</SweepStart>
+      <SweepStop>5000</SweepStop>
+      <SweepEnd>5000</SweepEnd>
+      <SweepStep>2000</SweepStep>
+      <SweepPoints>3</SweepPoints>
+      <SweepBehavior>Linear</SweepBehavior>
+      <Selected>
+        <KeyValuePairOfString>
+          <Key>Parameters \ Frequency (MHz)</Key>
+          <Value>true</Value>
+        </KeyValuePairOfString>
+      </Selected>
+      <Enabled>false</Enabled>
+      <Name Metadata="Step Name">Sweep Range {Parameters}</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SweepParameterRangeStep" Id="1b2877d0-20f1-4c00-abbb-95b6c522b249" OpenTap.Visibility="Visible">
+          <SweepStart>10</SweepStart>
+          <SweepStop>-30</SweepStop>
+          <SweepEnd>-30</SweepEnd>
+          <SweepStep>-0.666666667</SweepStep>
+          <SweepPoints>61</SweepPoints>
+          <SweepBehavior>Linear</SweepBehavior>
+          <Selected>
+            <KeyValuePairOfString>
+              <Key>Parameters \ Power (dBm)</Key>
+              <Value>true</Value>
+            </KeyValuePairOfString>
+          </Selected>
+          <Name Metadata="Step Name">Sweep Range {Parameters}</Name>
+          <ChildTestSteps>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetFrequency" Id="ff1843ea-88d5-41b0-9bfe-c1f61ee2e539">
+              <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+              <FrequencyMHz Parameter="Parameters \ Frequency (MHz)" Scope="1b2877d0-20f1-4c00-abbb-95b6c522b249">3000</FrequencyMHz>
+              <Name Metadata="Step Name">Signal Generator --&gt; Set Frequency (1)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetPower" Id="f22d2898-d41d-4f52-a581-9c6bb599c5ac">
+              <SignalGenerator type="TxMeasurementToolkit.Instruments.SignalGenerators.VXT3ScpiSignalGenerator" Source="OpenTap.InstrumentSettings">SCPI</SignalGenerator>
+              <PowerDbm Parameter="Parameters \ Power (dBm)" Scope="1b2877d0-20f1-4c00-abbb-95b6c522b249">-18</PowerDbm>
+              <Name Metadata="Step Name">Signal Generator --&gt; Set Power (1)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetFrequency" Id="3a7c829a-dd8f-4619-9f7a-08f9b97dd02c">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <FrequencyMHz Parameter="Parameters \ Frequency (MHz)" Scope="1b2877d0-20f1-4c00-abbb-95b6c522b249">3000</FrequencyMHz>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Set Frequency (1)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.OptimizeRange" Id="78f3a50f-f168-4a85-8398-dac4614f75e0">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Optimize Range (2)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetUplink" Id="d2e751c1-29e6-49ad-83f8-3c2b225702ee">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Set Uplink</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetBandwidth" Id="e35ecc25-7cf6-45b2-b3e9-0ca25c5949a0">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Bandwidth>20</Bandwidth>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Set Bandwidth</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.ApplyPreset" Id="ac0c80b1-26da-4d03-883b-84df87aca085">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Apply Preset</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetPUSCHAutoDetect" Id="d801e6b4-e1ba-4ae6-b511-44a646fa65f2">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Auto>true</Auto>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Set PUSCH Auto Detect</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetAcquisition" Id="b447ea7d-a3b6-4891-a69e-ba38a9d006d0">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Continuous>false</Continuous>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Set Acquisition (1)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.SetAveraging" Id="c45f9062-4a9c-44ec-bbb5-d51e390831f0">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <Averaging>true</Averaging>
+              <Count>10</Count>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Set Averaging (1)</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="TxMeasurementToolkit.TestSteps.SignalAnalyzerActions.Measure" Id="1a494181-8619-431c-9469-3ae4fbe62661">
+              <SignalAnalyzer type="TxMeasurementToolkit.Instruments.SignalAnalyzers.VXT3ScpiSignalAnalyzer" Source="OpenTap.InstrumentSettings">SCPI1</SignalAnalyzer>
+              <FrequencyMHz>
+                <PropertyName>TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetFrequency|FrequencyMHz</PropertyName>
+                <Step>ff1843ea-88d5-41b0-9bfe-c1f61ee2e539</Step>
+              </FrequencyMHz>
+              <PowerDbm>
+                <PropertyName>TxMeasurementToolkit.TestSteps.SignalGeneratorActions.SetPower|PowerDbm</PropertyName>
+                <Step>f22d2898-d41d-4f52-a581-9c6bb599c5ac</Step>
+              </PowerDbm>
+              <Name Metadata="Step Name">Signal Analyzer --&gt; Measure (1)</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+          <Parameters_x0020__x005C__x0020_Power_x0020__x0028_dBm_x0029_>-18</Parameters_x0020__x005C__x0020_Power_x0020__x0028_dBm_x0029_>
+          <Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_ Parameter="Parameters \ Frequency (MHz)" Scope="d7471112-83d6-4aeb-9b1c-f67f3b7a799f">3000</Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>
+        </TestStep>
+      </ChildTestSteps>
+      <Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>3000</Parameters_x0020__x005C__x0020_Frequency_x0020__x0028_MHz_x0029_>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.28.2+504225fd" />
+    <Package Name="Tx Measurement Toolkit" Version="^0.1.0-alpha.6.9+4f1ea847.evm" />
+  </Package.Dependencies>
+</TestPlan>
