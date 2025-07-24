@@ -32,6 +32,12 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
         //public abstract void ClearFlatness();
         public abstract void EnableSourceCw();
         public abstract void DisableSourceCw();
+
+
+        // NEW
+        public abstract void ConfigureInternalLoopbackTrigger(bool enable, double triggerDelay); //??
+        public abstract void ConfigureSourceRf(bool outputEnable, double frequency = 1e9, double power = 0.0, OutputPort port = OutputPort.RfOut);
+
     }
 }
 

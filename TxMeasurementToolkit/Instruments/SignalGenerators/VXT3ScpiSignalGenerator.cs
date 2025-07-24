@@ -114,6 +114,38 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
             ScpiQuery("*OPC?"); // Wait for all operations to complete
             Log.Info("CW output disabled.");
         }
+
+
+        // NEW
+        
+        public override void ConfigureInternalLoopbackTrigger(bool enable, double triggerDelay)
+        {
+            Log.Info("Configuring Internal Loopback Trigger...");
+            
+            if (enable)
+            {
+                ScpiCommand(":TRIG:SOUR INTernal");
+                ScpiCommand($":TRIGger:SEQuence:INTernal:DELay {triggerDelay}");
+                ScpiQuery("*OPC?"); // Wait for all operations to complete
+            }
+                        
+            Log.Info("Configured Internal Loopback Trigger.");
+        }
+        public override void ConfigureSourceRf(bool outputEnable, double frequency = 1e9, double power = 0.0, OutputPort port = OutputPort.RfOut)
+        {
+            Log.Info("Configuring Source Rf...");
+
+            if (outputEnable)
+            {
+                EnableSourceCw();
+            }            
+            SetFrequency(frequency);
+            SetPower(power);
+            //SetOutputPort(port);
+
+            Log.Info("Configured Source Rf.");
+        }
+
     }
 }
 

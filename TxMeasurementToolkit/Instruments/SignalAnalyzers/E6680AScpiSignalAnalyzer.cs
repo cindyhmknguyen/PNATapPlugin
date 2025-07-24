@@ -231,5 +231,133 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
             Log.Info($"{_measMode} measured successfully.");
             return Result;
         }
+
+
+        // NEW
+        public override void GetArbInformation(string testFileName, out double sampleRate, out double rmsPower)
+        {
+            Log.Info($"Getting Arb Information...");
+
+            ScpiCommand($":SOURce:RADio:ARB:WAVeform {testFileName}");
+            sampleRate = ScpiQuery<double>(":SOURce:RADio:ARB:SCLock:RATE?");
+            rmsPower = ScpiQuery<double>(":SOURce:RADio:ARB:RMS?");
+
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Got Arb Information successfully.");
+        }
+
+        public override void CalculatePAPR(double rms, out double papr)
+        {
+            Log.Info("Calculating PAPR...");
+            papr = -20 * Math.Log10(rms);
+            Log.Info("PAPR calculated successfully.");
+        }
+
+
+        public override void SetPowerServoSampleRate(double sampleRate)  //??
+        {
+            Log.Info($"Setting Power Servo Sample Rate to {sampleRate} Hz...");
+            ScpiCommand($"___");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Power Servo Sample Rate set successfully.");
+        }
+
+        public override void SetPowerServoDuration(double duration)  //??
+        {
+            Log.Info($"Setting Power Servo Duration to {duration} seconds...");
+            ScpiCommand($"___");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Power Servo Duration set successfully.");
+        }
+
+        public override void SetPowerServoFilterShape(FilterShape filterShape)
+        {
+            Log.Info($"Setting Power Servo Filter Shape...");
+            ScpiCommand($":SENSe:WAVeform:DIF:FILTer:TYPE {filterShape}");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Power Servo Filter Shape set successfully.");
+        }
+
+        public override void SetPowerServoFilterBw(double filterBw)
+        {
+            Log.Info($"Setting Power Servo Filter Bandwidth...");
+            ScpiCommand($":SENSe:WAVeform:DIF:FILTer:BANDTriggerTypewidth filterBw");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Power Servo Filter Bandwidth set successfully.");
+        }
+
+        public override void SetPowerServoTriggerType(ReceiverAcquisitionTrigger triggerType)
+        {
+            Log.Info($"Setting Power Servo Trigger Type...");
+            ScpiCommand($":TRIGger:{_measMode}:SEQuence:SOURce {triggerType}");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Power Servo Trigger Type set successfully.");
+        }
+
+        public override void ClearAllResults()
+        {
+            Log.Info($"Clearing All Results...");
+            ScpiCommand("*CLS");
+            Log.Info("Cleared All Results successfully.");
+        }
+
+        public override void ConfigureReceiverRf(double frequency, double power, double PAPR = 0.0, InputPort port = InputPort.RfIn, bool inputTerminated = false, double mixerLevelOffset = 0.0)
+        {
+            Log.Info("Configuring Receiver Rf...");
+
+            SetFrequency(frequency);
+            OptimizeRange();
+            ScpiCommand($":SENSe:POWer:RF:RANGe:PARatio {PAPR}");
+            //SetInputPort(port);
+
+            Log.Info("Configured Receiver Rf.");
+        }
+
+        public override void ConfigurePowerServo(double targetPower, double paGain, double margin, double inputLoss, double outputLoss) //??
+        {
+            Log.Info($"Configure Power Servo...");
+            ScpiCommand($"___");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Configured Power Servo successfully.");
+        }
+
+        public override void CreateTestId(double freq, double power, out string testId)
+        {
+            Log.Info("Creating test ID...");
+            testId = $"Freq_{freq / 1e6}MHz_Power_{power}dBm";
+            Log.Info("Test ID created successfully.");
+        }
+
+        public override void Start(string testId = "DefaultTestId") //??
+        {
+            Log.Info($"Starting measurement...");
+            ScpiCommand($"___");
+            ScpiQuery("*OPC?"); // Wait for all operations to complete
+            Log.Info("Started measurement successfully.");
+        }
+
+        public override bool WaitForCompletion(int timeoutMs = 2000)
+        {
+            Log.Info($"Waiting For Completion...");
+            bool done = ScpiQuery<bool>("*OPC?"); // Wait for all operations to complete
+            Log.Info("Waited For Completion successfully.");
+            return done;
+        }
+
+        public override void ReadPowerServo(out double channelPower, out bool servoPass, out bool overload, out int servoCount, string testId = "DefaultTestId")
+        {
+            Log.Info($"Reading Power Servo...");
+
+            Results results = Measure();
+            channelPower = results.CHPResult.CHP;
+            //Temp
+            servoPass = true;
+            overload = false;
+            servoCount = 0;
+
+            Log.Info("Read Power Servo successfully.");
+        }
+
+
     }
 }

@@ -7,6 +7,15 @@ using TxMeasurementToolkit.Instruments.SignalGenerators;
 
 namespace TxMeasurementToolkit.Instruments.SignalGenerators
 {
+    public enum OutputPort
+    {
+        RfOut,
+        Hd,
+        Rfio1,
+        Rfio2
+    }
+
+
     public interface ISignalGenerator
     {
         void Initialize();
@@ -21,5 +30,11 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
         //void SetSourcePort(string portName);
         void EnableSourceCw();
         void DisableSourceCw();
+
+
+        // NEW
+        void ConfigureInternalLoopbackTrigger(bool enable, double triggerDelay);
+        void ConfigureSourceRf(bool outputEnable, double frequency = 1e9, double power = 0.0, OutputPort port = OutputPort.RfOut);
+
     }
 }

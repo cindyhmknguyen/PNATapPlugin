@@ -11,7 +11,7 @@ public class SetARB : TestStep
     public BaseClassScpiSignalGenerator SignalGenerator { get; set; }
 
     [Display("ARB State")]
-    public bool arb { get; set; } = false;
+    public bool Arb { get; set; } = false;
 
     public override void Run()
     {
@@ -24,7 +24,7 @@ public class SetARB : TestStep
         try
         {
             Log.Info($"Setting the ARB...");
-            SignalGenerator.SetARB(arb);
+            SignalGenerator.SetARB(Arb);
             UpgradeVerdict(Verdict.Pass);
             Log.Info("ARB set successfully.");
         }
