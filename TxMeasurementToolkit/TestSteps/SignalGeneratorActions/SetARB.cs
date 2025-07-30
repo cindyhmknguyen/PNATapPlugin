@@ -4,7 +4,7 @@ using System;
 
 namespace TxMeasurementToolkit.TestSteps.SignalGeneratorActions;
 
-[Display("Signal Generator --> Set ARB", Group: "TxMeasurementToolkit/TestSteps/SignalGeneratorActions", Description: "Turn the ARB on or off.")]
+[Display("Signal Generator --> Set ARB State", Group: "TxMeasurementToolkit/TestSteps/SignalGeneratorActions", Description: "Turn the ARB state on or off.")]
 public class SetARB : TestStep
 {
     [Display("Signal Generator")]
@@ -23,15 +23,15 @@ public class SetARB : TestStep
 
         try
         {
-            Log.Info($"Setting the ARB...");
+            Log.Info($"Setting the ARB state...");
             SignalGenerator.SetARB(Arb);
             UpgradeVerdict(Verdict.Pass);
-            Log.Info("ARB set successfully.");
+            Log.Info("ARB state set successfully.");
         }
         catch (Exception ex)
         {
             UpgradeVerdict(Verdict.Error);
-            Log.Error($"Failed to set the ARB: {ex.Message}");
+            Log.Error($"Failed to set the ARB state: {ex.Message}");
         }
     }
 }

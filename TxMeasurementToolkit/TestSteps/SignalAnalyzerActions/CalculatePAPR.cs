@@ -13,7 +13,7 @@ public class CalculatePAPR : TestStep
     [Display("RMS Power (dBm)")]
     public double Rms { get; set; }
 
-    [Display("PAPR")]
+    [Display("PAPR (dB)")]
     [Output]
     public double PAPR { get; private set; }
 

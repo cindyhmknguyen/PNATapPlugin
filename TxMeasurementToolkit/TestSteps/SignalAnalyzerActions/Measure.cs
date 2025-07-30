@@ -12,11 +12,11 @@ public class Measure : TestStep
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
 
-    [Display("Input Frequency")]
-    public Input<double> FrequencyMHz { get; set; } = new Input<double>();
+    [Display("Input Frequency (MHz)")]
+    public double FrequencyMHz { get; set; } = 1000;
 
-    [Display("Input Power")]
-    public Input<double> PowerDbm { get; set; } = new Input<double>();
+    [Display("Input Power (dBm)")]
+    public double PowerDbm { get; set; } = 0;
 
     public override void Run()
     {
@@ -36,7 +36,7 @@ public class Measure : TestStep
             {
                 case MeasureModes.CHP:
                     {
-                        Results.Publish("CHP", result.Columns, FrequencyMHz.Value, PowerDbm.Value, result.CHPResult.CHP, result.CHPResult.PSD);
+                        Results.Publish("CHP", result.Columns, FrequencyMHz, PowerDbm, result.CHPResult.CHP, result.CHPResult.PSD);
                         //Results.Publish("CHP Measurement", ["Channel Power", "PSD"], result[0], result[1]);
                         //Results.Publish("Power Measurement", ["PSD"], power[1]);
                         UpgradeVerdict(Verdict.Pass);
@@ -45,7 +45,7 @@ public class Measure : TestStep
                     }
                 case MeasureModes.EVM:
                     {
-                        Results.Publish("EVM", result.Columns, FrequencyMHz.Value, PowerDbm.Value, result.EVMResult.PUSCH, result.EVMResult.DMRS);
+                        Results.Publish("EVM", result.Columns, FrequencyMHz, PowerDbm, result.EVMResult.PUSCH, result.EVMResult.DMRS);
                         //Results.Publish("EVM Measurement", ["PUSCH EVM", "PUSCH DMRS EVM"], result[0], result[3]);
                         UpgradeVerdict(Verdict.Pass);
                         Log.Info($"{mode} measured successfully.");

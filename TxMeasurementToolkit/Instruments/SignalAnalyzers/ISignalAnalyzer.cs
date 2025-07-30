@@ -148,65 +148,71 @@ namespace TxMeasurementToolkit.Instruments.SignalAnalyzers
         void SetPowerServoFilterShape(FilterShape filterShape);
         void SetPowerServoFilterBw(double filterBw);
         void SetPowerServoTriggerType(ReceiverAcquisitionTrigger triggerType);
-        
-        //void SetEvmSampleRate(double sampleRate);
-        //void SetEvmDuration(double duration);
-        //void SetEvmTriggerType(ReceiverAcquisitionTrigger triggerType);
-        //void SetEvmTriggerDelay(double triggerDelay);
+
+        void SetEvmSampleRate(double sampleRate);
+        void SetEvmDuration(double duration);
+        void SetEvmTriggerType(ReceiverAcquisitionTrigger triggerType);
+        void SetEvmTriggerDelay(double triggerDelay);
 
         void ClearAllResults();
         void ConfigureReceiverRf(double frequency, double power, double PAPR = 0.0, InputPort port = InputPort.RfIn, bool inputTerminated = false, double mixerLevelOffset = 0.0);
         void ConfigurePowerServo(double targetPower, double paGain, double margin, double inputLoss, double outputLoss);
         void CreateTestId(double freq, double power, out string testId);
         void Start(string testId = "DefaultTestId");
-        bool WaitForCompletion(int timeoutMs = 2000);
+        bool WaitForCompletion(int timeout = 2000);
         //List<string> GetAllTestIds();
         void ReadPowerServo(out double channelPower, out bool servoPass, out bool overload, out int servoCount, string testId = "DefaultTestId");
-        //void ReadAcp(ref AcpResultParameters acp, string testId = "DefaultTestId");
-        //void ReadEvm(ref double[] evm, string testId = "DefaultTestId");
+        void ReadAcp(out double[] acp, string testId = "DefaultTestId");
+        void ReadEvm(out double[] evm, string testId = "DefaultTestId");
 
-        //void SetAcpOffsetFreq(double[] offsetFreq);
-        //void SetAcpIntegrateBw(double[] offsetFreq);
-        //void SetAcpAvgNumber(int avg);
+        void SetAcpOffsetFreq(double[] offsetFreq);
+        void SetAcpIntegrateBw(double[] offsetFreq);
+        void SetAcpAvgNumber(int avg);
         //void SetAcpRefChp(bool refChp); //XX??
 
-        //void SetEvmAnalysisBoundary(string aBoundary);
-        //void SetEvmMeasurementInterval(int interval);
-        //void SetEvmMeasurementOffset(int offset);
-        //void SetEvmResultLength(int len);
-        //void SetEvmSamplingBoundary(string sBoundary);
-        //void SetEvmSearchLength(double len);
-        //void SetEvmStartingSubframe(int sub);
-        //void SetEvmBw(string bw);
-        //void SetEvmCellIdentity(string id);
-        //void SetEvmFreqOffset(double offset);
-        //void SetEvmRbLength(int len);
-        //void SetEvmRbStart(int start);
-        //void SetEvmScs(string scs);
-        //void SetEvmPuschMcsIdx(int idx);
-        //void SetEvmPuschMcsTableName(string name);
-        //void SetEvmPuschTopModScheme(string scheme);
-        //void SetEvmPuschRbLength(int len);
-        //void SetEvmPuschRbStart(int start);
-        //void SetEvmPuschSlotRanges(string ranges);
-        //void SetEvmPuschSlotFormat(string format);
-        //void SetEvmPuschFirstSymbolIdx(int idx);
-        //void SetEvmPuschLastSymbolIdx(int idx);
-        //void SetEvmPuschRAScheme(string scheme);
-        //void SetEvmPuschRnti(int rnti);
-        //void SetEvmPuschTPrecodingEnabled(bool enable);
-        //void SetEvmPuschDmrsPowerBoosting(int boost);
-        //void SetEvmPuschDmrsTAPos(int pos);
-        //void SetEvmPuschDmrsAddPos(int pos);
-        //void SetEvmPuschDmrsMap(string map);
-        //void SetEvmPuschDmrsConfig(string config);
-        //void SetEvmPuschDmrsAntennaPortsConfigId(int id);
-        //void SetEvmDCSubcarrierIgnored(bool enable);
-        //void SetEvmSymbolPhaseCompensationSource(bool enable);
-        //void SetEvmAmpTrackingEnabled(bool enable);
-        //void SetEvmPhaseTrackingEnabled(bool enable);
-        //void SetEvmTrackingRef(string track);
-        //void SetEvmEqualizationRef(string eq);
+        void SetEvmAnalysisBoundary(string aBoundary);
+        void SetEvmMeasurementInterval(int interval);
+        void SetEvmMeasurementOffset(int offset);
+        void SetEvmResultLength(int len);
+        void SetEvmSamplingBoundary(string sBoundary);
+        void SetEvmSearchLength(double len);
+        void SetEvmStartingSubframe(int sub);
+        void SetEvmBw(string bw);
+        void SetEvmCellIdentity(int id);
+        void SetEvmFreqOffset(double offset);
+        void SetEvmRbLength(int len);
+        void SetEvmRbStart(int start);
+        void SetEvmScs(string scs);
+        void SetEvmPuschMcsIdx(int idx);
+        void SetEvmPuschMcsTableName(string name);
+        void SetEvmPuschTopModScheme(string scheme);
+        void SetEvmPuschRbLength(string len);
+        void SetEvmPuschRbStart(int start);
+        void SetEvmPuschSlotRanges(string ranges);
+        void SetEvmPuschSlotFormat(string format);
+        void SetEvmPuschFirstSymbolIdx(int idx);
+        void SetEvmPuschLastSymbolIdx(int idx);
+        void SetEvmPuschRAScheme(string scheme);
+        void SetEvmPuschRnti(int rnti);
+        void SetEvmPuschTPrecodingEnabled(bool enable);
+        void SetEvmPuschDmrsPowerBoosting(int boost);
+        void SetEvmPuschDmrsTAPos(int pos);
+        void SetEvmPuschDmrsAddPos(int pos);
+        void SetEvmPuschDmrsMap(string map);
+        void SetEvmPuschDmrsConfig(string config);
+        void SetEvmPuschAntennaPortsConfigId(int id);
+        void SetEvmDCSubcarrierIgnored(bool enable);
+        void SetEvmSymbolPhaseCompensationSource(bool enable, double freq);
+        void SetEvmAmpTrackingEnabled(bool enable);
+        void SetEvmPhaseTrackingEnabled(bool enable);
+        void SetEvmTrackingRef(string track);
+        void SetEvmEqualizationRef(string eq);
+
+        // ADDITIONS
+        void SetDuplexMode(string eq);
+        void SetFrameTrigger(bool enable = true);
+        void SetAutoTimingAdjustment(bool enable = false);
+        void SetTriggerHoldoff(double time = 0.004, bool enable = false, string type = "NORMal");
 
     }
 }

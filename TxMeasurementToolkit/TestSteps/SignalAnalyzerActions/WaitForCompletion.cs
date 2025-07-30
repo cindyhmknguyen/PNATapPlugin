@@ -10,8 +10,8 @@ public class WaitForCompletion : TestStep
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
 
-    [Display("Timeout (ms)")]
-    public int TimeoutMs { get; set; } = 2000;
+    [Display("Timeout (s)")]
+    public int Timeout { get; set; } = 2000;
 
     [Output]
     public bool Completed { get; private set; }
@@ -26,8 +26,8 @@ public class WaitForCompletion : TestStep
 
         try
         {
-            Log.Info($"Waiting for completion (timeout: {TimeoutMs} ms)...");
-            Completed = SignalAnalyzer.WaitForCompletion(TimeoutMs);
+            Log.Info($"Waiting for completion (timeout: {Timeout} s)...");
+            Completed = SignalAnalyzer.WaitForCompletion(Timeout);
             Log.Info($"Test completion status: {Completed}");
             UpgradeVerdict(Completed ? Verdict.Pass : Verdict.Fail);
         }

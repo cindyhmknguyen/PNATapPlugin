@@ -17,7 +17,7 @@ public class GetArbInformation : TestStep
     [Output]
     public double SampleRate { get; private set; }
 
-    [Display("Rms Power")]
+    [Display("RMS Power")]
     [Output]
     public double RmsPower { get; private set; }
 

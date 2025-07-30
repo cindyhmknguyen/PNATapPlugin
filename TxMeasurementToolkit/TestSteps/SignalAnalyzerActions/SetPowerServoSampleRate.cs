@@ -10,7 +10,7 @@ public class SetPowerServoSampleRate : TestStep
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
 
-    [Display("Sample Rate (Hz)")]
+    [Display("Sample Rate (MHz)")]
     public double SampleRate { get; set; }
 
     public override void Run()
@@ -23,7 +23,7 @@ public class SetPowerServoSampleRate : TestStep
 
         try
         {
-            Log.Info($"Setting Power Servo Sample Rate to {SampleRate} Hz...");
+            Log.Info($"Setting Power Servo Sample Rate to {SampleRate} MHz...");
             SignalAnalyzer.SetPowerServoSampleRate(SampleRate);
             UpgradeVerdict(Verdict.Pass);
             Log.Info("Power Servo Sample Rate set successfully.");

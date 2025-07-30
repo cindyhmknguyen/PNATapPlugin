@@ -124,7 +124,10 @@ namespace TxMeasurementToolkit.Instruments.SignalGenerators
             
             if (enable)
             {
-                ScpiCommand(":TRIG:SOUR INTernal");
+                ScpiCommand(":TRIGger:SEQuence:INTernal:SOURce:OUTPut PARB");
+                ScpiCommand(":TRIGger:SEQuence:INTernal:SOURce:OUTPut:POLarity POSitive");
+                ScpiCommand(":TRIGger:SOURce INTernal");
+                ScpiCommand(":SENSe:SWEep:EGATe:SOURce INTernal");
                 ScpiCommand($":TRIGger:SEQuence:INTernal:DELay {triggerDelay}");
                 ScpiQuery("*OPC?"); // Wait for all operations to complete
             }

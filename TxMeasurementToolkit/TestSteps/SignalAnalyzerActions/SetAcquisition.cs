@@ -10,7 +10,7 @@ public class SetAcquisition : TestStep
     [Display("Signal Analyzer")]
     public BaseClassScpiSignalAnalyzer SignalAnalyzer { get; set; }
 
-    [Display("Continuous")]
+    [Display("Continuous (On) / Single (Off)")]
     public bool Continuous { get; set; } = false;
 
     public override void Run()

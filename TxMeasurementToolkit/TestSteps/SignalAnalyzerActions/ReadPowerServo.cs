@@ -13,7 +13,7 @@ public class ReadPowerServo : TestStep
     [Display("Test ID")]
     public string TestId { get; set; } = "DefaultTestId";
 
-    [Display("Channel Power")]
+    [Display("Channel Power (dBm)")]
     [Output]
     public double ChannelPower { get; private set; }
 

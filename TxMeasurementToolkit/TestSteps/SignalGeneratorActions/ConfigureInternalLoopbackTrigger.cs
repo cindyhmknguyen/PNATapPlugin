@@ -13,7 +13,7 @@ public class ConfigureInternalLoopbackTrigger : TestStep
     [Display("Enable")]
     public bool Enable { get; set; }
 
-    [Display("Trigger Delay")]
+    [Display("Trigger Delay (s)")]
     public double TriggerDelay { get; set; }
 
 

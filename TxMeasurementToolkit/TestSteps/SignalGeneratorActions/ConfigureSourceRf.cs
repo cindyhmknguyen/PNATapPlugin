@@ -13,10 +13,10 @@ public class ConfigureSourceRf : TestStep
     [Display("Output Enable")]
     public bool OutputEnable { get; set; }
 
-    [Display("Frequency")]
+    [Display("Frequency (Hz)")]
     public double Freq { get; set; } = 1e9;
 
-    [Display("Power")]
+    [Display("Power (dBm)")]
     public double Power { get; set; } = 0.0;
 
     [Display("Port")]
