@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package Name="PNA Tap Plugin" xmlns="http://opentap.io/schemas/package" Version="$(GitVersion)" OS="Windows,Linux">
+  <Description>
+	  The PNA Tap Plugin is an OpenTAP plugin that provides a framework for creating and executing PNA Network Analyzer
+	  measurement
+	  <Organisation>Keysight Technologies, Inc.</Organisation>
+  </Description>
+  <Files>
+    <File Path="Packages/PNATapPlugin/PNATapPlugin.dll" SourcePath="PNATapPlugin.dll">
+      <SetAssemblyInfo Attributes="Version"/>
+    </File>
+  </Files>
+</Package>
